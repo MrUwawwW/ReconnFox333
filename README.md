@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.png" alt="ReconnFox333 Logo" width="180">
+</p>
+
 # ReconnFox333
 
 Modular reconnaissance assessment suite for authorised pentest / bug bounty recon, written in **JavaScript (Node.js)** with **zero npm dependencies**.
