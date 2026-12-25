@@ -1,0 +1,36 @@
+{
+  "name": "reconfox333",
+  "version": "1.0.0",
+  "description": "ReconnFox333 - modular reconnaissance assessment suite (subfinder, assetfinder, httpx, katana, gau, waybackurls, dirsearch, sensitive grep, TXT export)",
+  "main": "src/pipeline.js",
+  "bin": {
+    "reconfox": "reconfox.js",
+    "reconfox333": "reconfox.js"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "web": "node server.js",
+    "scan": "node reconfox.js",
+    "doctor": "node reconfox.js --doctor",
+    "init": "node reconfox.js --init-config",
+    "demo-report": "node scripts/demo-report.js",
+    "install-deps": "powershell -ExecutionPolicy Bypass -File ./install.ps1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "recon",
+    "bugbounty",
+    "pentest",
+    "subdomain",
+    "subfinder",
+    "httpx",
+    "katana",
+    "gau",
+    "waybackurls",
+    "dirsearch"
+  ],
+  "license": "MIT",
+  "private": true
+}

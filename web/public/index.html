@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="ReconnFox333">
+<title>ReconnFox333 - Local Recon Console</title>
+<link rel="icon" href="/logo.png" type="image/png">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="/logo.png" alt="ReconnFox333 logo">
+      <div class="brand-text">
+        <h1>ReconnFox<span>333</span></h1>
+        <p>Local Recon Console</p>
+      </div>
+    </div>
+
+    <div class="server-card" id="serverCard">
+      <span class="dot" id="serverDot"></span>
+      <div class="server-info">
+        <b>Localhost</b>
+        <small id="serverAddr">127.0.0.1:3333</small>
+      </div>
+      <span class="state-pill" id="serverBadge">CHECKING</span>
+    </div>
+
+    <div class="tool-block">
+      <div class="tool-head">
+        <span>Toolchain</span>
+        <button class="mini-btn" id="refreshTools" title="Refresh tool status">refresh</button>
+      </div>
+      <div class="tool-list" id="toolList">
+        <div class="tool-skeleton"></div>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div><b>ReconnFox333</b> <span id="appVersion">v1.0.0</span></div>
+      <div class="muted" id="footUptime">localhost web app</div>
+      <div class="muted">authorised testing only</div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="topbar">
+      <div>
+        <h2>Reconnaissance Dashboard</h2>
+        <p>Subdomain enumeration, HTTP probing, internal-host crawling, dorking, content discovery and true/FP/FN scored sensitive grep.</p>
+      </div>
+      <div class="scan-state" id="activeState">IDLE</div>
+    </header>
+
+    <section class="grid-2">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>New Assessment</h3>
+          <span class="pill">passive + active</span>
+        </div>
+        <form id="scanForm" autocomplete="off">
+          <label class="field-label" for="domainInput">Target domain</label>
+          <div class="input-row">
+            <input id="domainInput" type="text" placeholder="example.com" spellcheck="false" autocomplete="off">
+            <button id="startBtn" class="btn primary" type="submit">Start Scan</button>
+          </div>
+
+          <div class="stage-head">
+            <span class="field-label">Stages</span>
+            <button type="button" class="mini-btn" id="toggleStages">select all</button>
+          </div>
+          <div class="stage-grid" id="stageGrid"></div>
+
+          <details class="advanced">
+            <summary>Advanced options</summary>
+            <div class="adv-grid">
+              <div>
+                <label class="field-label" for="threadsInput">Threads</label>
+                <input id="threadsInput" type="number" min="1" max="500" value="40">
+              </div>
+              <div>
+                <label class="field-label" for="httpTimeoutInput">HTTP timeout (s)</label>
+                <input id="httpTimeoutInput" type="number" min="1" max="300" value="10">
+              </div>
+              <div>
+                <label class="field-label" for="urlScopeInput">URL scope</label>
+                <select id="urlScopeInput">
+                  <option value="root">root domain</option>
+                  <option value="subs">include subdomains</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="delayInput">Delay / request (ms)</label>
+                <input id="delayInput" type="number" min="0" max="60000" value="200">
+              </div>
+              <div>
+                <label class="field-label" for="dirsLimitInput">dirsearch hosts</label>
+                <input id="dirsLimitInput" type="number" min="1" max="200" value="3">
+              </div>
+              <div>
+                <label class="field-label" for="dirsThreadsInput">dirsearch threads</label>
+                <input id="dirsThreadsInput" type="number" min="1" max="500" value="20">
+              </div>
+              <div>
+                <label class="field-label" for="maxUrlsInput">Report max URLs</label>
+                <input id="maxUrlsInput" type="number" min="1000" max="1000000" value="20000">
+              </div>
+              <div class="span-2 check-row">
+                <label><input id="withCurlInput" type="checkbox"> Append curl test commands to TXT exports</label>
+              </div>
+              <div class="span-2">
+                <label class="field-label" for="dirsHostsInput">dirsearch target override (optional)</label>
+                <input id="dirsHostsInput" type="text" placeholder="https://app.example.com, https://api.example.com">
+              </div>
+              <div class="span-2">
+                <label class="field-label" for="excludeInput">Exclude regex (optional)</label>
+                <input id="excludeInput" type="text" placeholder="^(dev|staging|old)\\.">
+              </div>
+            </div>
+          </details>
+
+          <div class="form-msg" id="formMsg"></div>
+        </form>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Active Scan</h3>
+          <button id="stopBtn" class="btn danger hidden" type="button">Stop Scan</button>
+        </div>
+        <div class="active-target" id="activeTarget">
+          <div class="empty-state">
+            <div class="empty-fox">/\_/\</div>
+            <p>No scan selected. Enter a target and start a new assessment, or pick one from history.</p>
+          </div>
+        </div>
+        <div class="stat-row" id="liveStats"></div>
+        <div class="timeline" id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="panel console-panel">
+      <div class="panel-head">
+        <h3>Live Console</h3>
+        <div class="console-actions">
+          <span class="state-pill" id="consoleState">idle</span>
+          <button class="mini-btn" id="clearConsole" type="button">clear</button>
+        </div>
+      </div>
+      <pre id="console"><span class="muted">Console idle. Logs from the recon pipeline will stream here.</span></pre>
+    </section>
+
+    <section class="panel results-panel hidden" id="resultsPanel">
+      <div class="panel-head">
+        <h3>Generated Report</h3>
+        <div class="console-actions">
+          <span class="pill" id="reportMeta">report</span>
+          <a id="openReport" class="btn" href="#" target="_blank" rel="noopener">Open in new tab</a>
+        </div>
+      </div>
+      <iframe id="reportFrame" title="ReconnFox333 report"></iframe>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Scan History</h3>
+        <button class="mini-btn" id="refreshHistory" type="button">refresh</button>
+      </div>
+      <div class="history" id="history">
+        <div class="empty-state small"><p>Loading previous scans...</p></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
